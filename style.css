@@ -1,0 +1,578 @@
+/* 基础样式 */
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: #f5f5f5;
+    min-height: 100vh;
+    position: relative;
+}
+
+.container {
+    max-width: 1500px;
+    margin: 0 auto;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    padding: 25px;
+    position: relative;
+}
+
+h1 {
+    color: #333;
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 28px;
+    font-weight: 600;
+}
+
+/* 搜索栏样式 */
+.search-bar {
+    margin-bottom: 25px;
+    display: flex;
+    gap: 10px;
+}
+
+.search-bar input {
+    flex: 1;
+    padding: 10px 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: border-color 0.3s;
+}
+
+.search-bar input:focus {
+    border-color: #4285f4;
+    outline: none;
+}
+
+.search-bar button {
+    padding: 10px 20px;
+    background-color: #4285f4;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.3s;
+}
+
+.search-bar button:hover {
+    background-color: #3367d6;
+}
+
+/* 错误提示样式 */
+.error-message {
+    color: #dc3545;
+    background-color: #f8d7da;
+    border: 1px solid #f5c6cb;
+    border-radius: 4px;
+    padding: 10px 15px;
+    margin-bottom: 20px;
+    display: none;
+}
+
+/* 主布局 */
+.main-flex-layout {
+    display: flex;
+    gap: 20px;
+}
+
+.sidebar {
+    flex: 0 0 280px;
+    min-width: 330px;
+}
+
+.content-area {
+    flex: 1;
+}
+
+/* 区块样式 */
+.section {
+    margin-bottom: 30px;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 6px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.section-title {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: #444;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.carrier-count {
+    background-color: #e9ecef;
+    color: #495057;
+    border-radius: 10px;
+    padding: 2px 8px;
+    font-size: 12px;
+}
+
+.selection-info {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+/* 气泡样式 */
+.bubbles-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.bubble {
+    padding: 8px 16px;
+    background-color: #e9ecef;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 14px;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.bubble:hover {
+    background-color: #d1d7dc;
+}
+
+.bubble.active {
+    background-color: #4285f4;
+    color: white;
+}
+
+.select-all {
+    background-color: #f8f9fa;
+    font-weight: 600;
+}
+
+.count-badge {
+    background-color: #ffffff;
+    color: #333;
+    border-radius: 10px;
+    padding: 2px 6px;
+    font-size: 12px;
+}
+
+.active .count-badge {
+    background-color: #e3e3e3;
+}
+
+/* 表格样式 */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+    background-color: #fff;
+    table-layout: fixed;
+    /* 关键：固定列宽 */
+}
+
+th,
+td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #e0e0e0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    /* 超出内容省略 */
+    white-space: nowrap;
+}
+
+th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+    color: #333;
+    position: relative;
+}
+
+th::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 60%;
+    width: 1px;
+    background-color: #eee;
+}
+
+th:last-child::after {
+    display: none;
+}
+
+tr:hover {
+    background-color: #f8f9fa;
+}
+
+.time {
+    color: #666;
+    font-size: 13px;
+}
+
+.code {
+    font-weight: bold;
+    color: #4285f4;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.code:hover {
+    color: #2b65d9;
+    text-decoration: underline;
+}
+
+/* 分页样式 */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+    gap: 10px;
+}
+
+.page-jump-group {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+#jumpPageInput {
+    width: 42px;
+    padding: 5px 6px;
+    font-size: 13px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    text-align: center;
+}
+
+#jumpPageBtn {
+    padding: 5px 10px;
+    font-size: 13px;
+    border-radius: 4px;
+    background-color: #4285f4;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#jumpPageBtn:hover:not(:disabled) {
+    background-color: #3367d6;
+}
+
+.pagination button {
+    padding: 8px 15px;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.pagination button:hover:not(:disabled) {
+    background-color: #f5f5f5;
+}
+
+.pagination button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* 复制提示样式 */
+#copyToast {
+    position: fixed;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(60, 60, 60, 0.95);
+    color: #fff;
+    padding: 10px 24px;
+    border-radius: 6px;
+    font-size: 16px;
+    z-index: 9999;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+#copyToast.show {
+    opacity: 1;
+}
+
+/* 全屏加载动画 */
+#fullscreenLoader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+}
+
+#fullscreenLoader.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.loader-content {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.spinner {
+    width: 60px;
+    height: 60px;
+    border: 5px solid rgba(66, 133, 244, 0.2);
+    border-radius: 50%;
+    border-top-color: #4285f4;
+    animation: spin 1s ease-in-out infinite;
+    margin-bottom: 20px;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.loader-text {
+    font-size: 18px;
+    color: #333;
+    font-weight: 500;
+}
+
+/* 配置齿轮图标样式 */
+#configGear {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    z-index: 100;
+    width: 32px;
+    height: 32px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+#configGear:hover {
+    transform: rotate(30deg) scale(1.1);
+}
+
+/* 弹窗遮罩 */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.25);
+    z-index: 99999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-overlay.show {
+    display: flex;
+}
+
+/* 弹窗主体 */
+.modal-box {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.15);
+    padding: 28px 32px 24px 32px;
+    min-width: 320px;
+    max-width: 90vw;
+    position: relative;
+    text-align: center;
+}
+
+.modal-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 18px;
+    color: #333;
+}
+
+.modal-close {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    font-size: 20px;
+    color: #888;
+    cursor: pointer;
+    border: none;
+    background: none;
+}
+
+.modal-close:hover {
+    color: #dc3545;
+}
+
+.modal-input {
+    width: 80%;
+    padding: 8px 12px;
+    font-size: 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    margin-bottom: 18px;
+}
+
+.modal-btn {
+    padding: 8px 22px;
+    font-size: 15px;
+    border-radius: 4px;
+    background-color: #4285f4;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: background-color 0.3s;
+}
+
+.modal-btn:hover:not(:disabled) {
+    background-color: #3367d6;
+}
+
+.modal-error {
+    color: #dc3545;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.modal-success {
+    color: #28a745;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+/* 响应式布局 */
+@media (max-width: 768px) {
+    .main-flex-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        flex: 1;
+        min-width: auto;
+    }
+
+    th,
+    td {
+        padding: 8px 10px;
+        font-size: 13px;
+    }
+
+    .code {
+        max-width: 120px;
+    }
+}
+
+/* 手机号分页样式 */
+.phone-pagination {
+    display: flex;
+    justify-content: center;
+    margin-top: 15px;
+    gap: 8px;
+}
+
+.phone-pagination button {
+    padding: 6px 12px;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 12px;
+}
+
+.phone-pagination button:hover:not(:disabled) {
+    background-color: #f5f5f5;
+}
+
+.phone-pagination button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.phone-pagination .page-info {
+    padding: 6px 12px;
+    font-size: 12px;
+    color: #666;
+}
+
+/* 运营商分页样式 */
+.carrier-pagination {
+    display: flex;
+    justify-content: center;
+    margin-top: 15px;
+    gap: 8px;
+}
+
+.carrier-pagination button {
+    padding: 6px 12px;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 12px;
+}
+
+.carrier-pagination button:hover:not(:disabled) {
+    background-color: #f5f5f5;
+}
+
+.carrier-pagination button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.carrier-pagination .page-info {
+    padding: 6px 12px;
+    font-size: 12px;
+    color: #666;
+}
+
+#hoverTooltip {
+    position: fixed;
+    z-index: 99999;
+    background: rgba(60, 60, 60, 0.97);
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    max-width: 400px;
+    word-break: break-all;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+#hoverTooltip.show {
+    opacity: 1;
+}

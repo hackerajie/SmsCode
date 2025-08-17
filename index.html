@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>短信验证码管理系统</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- 全屏加载动画 -->
+    <div id="fullscreenLoader">
+        <div class="loader-content">
+            <div class="spinner"></div>
+            <div class="loader-text">加载中，请稍候...</div>
+        </div>
+    </div>
+
+    <!-- 齿轮图标（左上角） -->
+    <svg id="configGear" viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="12" r="3.2" stroke="#666" stroke-width="2" />
+        <path d="M12 2v2.2M12 19.8V22M4.22 4.22l1.56 1.56M18.22 18.22l1.56 1.56M2 12h2.2M19.8 12H22M4.22 19.78l1.56-1.56M18.22 5.78l1.56-1.56"
+            stroke="#666" stroke-width="2" stroke-linecap="round" />
+    </svg>
+
+    <!-- 密码验证弹窗 -->
+    <div class="modal-overlay" id="passwordModal">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closePasswordModal()">×</button>
+            <div class="modal-title">管理员验证</div>
+            <div id="passwordError" class="modal-error" style="display:none;"></div>
+            <input type="password" id="adminPasswordInput" class="modal-input" placeholder="请输入管理员密码"
+                autocomplete="off" onkeypress="if(event.key==='Enter'){verifyPassword()}">
+            <button class="modal-btn" onclick="verifyPassword()">验证</button>
+        </div>
+    </div>
+
+    <!-- 配置弹窗 -->
+    <div class="modal-overlay" id="configModal">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeConfigModal()">×</button>
+            <div class="modal-title">系统配置</div>
+            <div id="configSuccess" class="modal-success" style="display:none;"></div>
+            <button class="modal-btn" id="clearDbBtn" onclick="clearDatabase()">清除数据库</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <h1>短信验证码管理系统</h1>
+
+        <!-- 错误提示容器 -->
+        <div class="error-message" id="errorMessage"></div>
+
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="搜索运营商、验证码或短信内容..."
+                onkeypress="handleSearchKeyPress(event)">
+            <button id="searchBtn" onclick="onSearchClick()">查询</button>
+        </div>
+
+        <div class="main-flex-layout">
+            <div class="sidebar">
+                <div class="section">
+                    <div class="section-title">
+                        接收方列表
+                        <span class="carrier-count" id="phoneCount">0</span>
+                    </div>
+                    <div class="bubbles-container" id="phoneBubbles"></div>
+                    <div class="phone-pagination" id="phonePagination" style="display: none;">
+                        <button onclick="changePhonePage(-1)" id="phonePrevPage">上一页</button>
+                        <span class="page-info" id="phonePageInfo">第1页</span>
+                        <button onclick="changePhonePage(1)" id="phoneNextPage">下一页</button>
+                    </div>
+                </div>
+                <div class="section">
+                    <div class="section-title">
+                        运营商列表
+                        <span class="carrier-count" id="carrierCount">0</span>
+                    </div>
+                    <div class="bubbles-container" id="carrierBubbles"></div>
+                    <div class="carrier-pagination" id="carrierPagination" style="display: none;">
+                        <button onclick="changeCarrierPage(-1)" id="carrierPrevPage">上一页</button>
+                        <span class="page-info" id="carrierPageInfo">第1页</span>
+                        <button onclick="changeCarrierPage(1)" id="carrierNextPage">下一页</button>
+                    </div>
+                </div>
+            </div>
+            <div class="content-area">
+                <div class="section">
+                    <div class="section-title">
+                        短信列表
+                        <span class="carrier-count" id="messageCount">0</span>
+                    </div>
+                    <table id="messageTable">
+                        <thead>
+                            <tr>
+                                <!-- 删除 <th style="width: 8%;">mid</th> -->
+                                <th style="width: 15%;">运营商</th>
+                                <th style="width: 10%;">验证码</th>
+                                <th style="width: 30%;">短信内容</th>
+                                <th style="width: 15%;">短信时间</th>
+                                <th style="width: 20%;">发送方</th>
+                                <th style="width: 20%;">接收方</th>
+                            </tr>
+                        </thead>
+                        <tbody id="messageBody"></tbody>
+                    </table>
+                    <div class="pagination">
+                        <button onclick="changePage(-1)" id="prevPage">上一页</button>
+                        <span id="pageInfo">第1页</span>
+                        <!-- 优化后的页码跳转区域 -->
+                        <div class="page-jump-group">
+                            <input type="number" id="jumpPageInput" min="1" placeholder="跳转页">
+                            <button onclick="jumpToPage()" id="jumpPageBtn">Go</button>
+                        </div>
+                        <button onclick="changePage(1)" id="nextPage">下一页</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 复制提示元素 -->
+    <div id="copyToast"></div>
+    <!-- 新增悬浮窗元素 -->
+    <div id="hoverTooltip"></div>
+    <!-- 新增版权归属信息 -->
+    <footer style="text-align:center; color:#888; font-size:14px; margin-top:40px; cursor:pointer;"
+        onclick="window.open('https://user.qzone.qq.com/1678344336','_blank')">
+        版权所有 © 阿杰 &nbsp;|&nbsp; QQ:1678344336
+    </footer>
+    <script src="js.js"></script>
+</body>
+
+</html>
